@@ -11,7 +11,7 @@ do
   cout << "Enter blank line to quit." << endl;
   getline(cin, input);
   string output = "";
-  for(int x =; x < input.length(); x++)
+  for(int x = 0; x < input.length(); x++)
   {
       output += caesar(input[x]);
   }
