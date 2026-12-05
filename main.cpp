@@ -33,7 +33,7 @@ int main()
         }
     
 
-        cin.ignore();
+        
         string input, keyword;
 
         cout << "Enter Message: ";
@@ -93,6 +93,8 @@ int main()
             cin >> runAgain;
         }
 
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
     } while (runAgain == 'y' || runAgain == 'Y');
 
     return 0;
@@ -100,24 +102,30 @@ int main()
 
 int displayMenu()
 {
-    int choice;
+    string choice;
     cout << "\t---------Vignere Cipher Program----------\n";
     cout << "\t1. Encrypt a Message\n";
     cout << "\t2. Decrypt a Message\n";
     cout << "\t3. Quit\n\n";
     cout << "\tEnter your choice: ";
 
-    cin >> choice;
+    getline(cin, choice);
 
-    // Checks if the user entered an invalid data type
-    if (cin.fail())
+    // Checks for valid menu options
+    if (choice == "1")
     {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        return 0;
+        return 1;
+    }
+    else if (choice == "2")
+    {
+        return 2;
+    }
+    else if (choice == "3")
+    {
+        return 3;
     }
 
-    return choice;
+    return 0;
 }
 
 bool isValid(int num, int min, int max)
