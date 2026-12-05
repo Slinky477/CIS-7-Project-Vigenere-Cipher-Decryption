@@ -10,7 +10,7 @@ bool isValid(int num, int min, int max);
 
 int main()
 {
-    char runAgain;
+    char runAgain = 'y';
     do
     {
 
@@ -42,11 +42,12 @@ int main()
         cout << "Enter the keyword: ";
         getline(cin, keyword);
 
-        if (keyword.empty())    // If the user does not enter a keyword the program won't procceed
-        {
-            cout << "Keyword cannot be empty. Try Again \n\n";
-            continue;
-        }
+        while (keyword.empty())
+{
+    cout << "Keyword cannot be empty. Try Again \n\n";
+    cout << "Enter the keyword: ";
+    getline(cin, keyword);
+}
 
         string output = ""; //empty container
         int keyIndex = 0;
