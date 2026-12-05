@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <limits>
 using namespace std;
 char caesar(char);
 char encryptVigenere(char p, char keyword);
@@ -107,8 +108,17 @@ int displayMenu()
     cout << "\tEnter your choice: ";
 
     cin >> choice;
+
+    // Checks if the user entered an invalid data type
+    if (cin.fail())
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return 0;
+    }
+
     return choice;
-} // END OF MENU FUNCTION PROTOTYPE
+}
 
 bool isValid(int num, int min, int max)
 {
