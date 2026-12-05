@@ -1,7 +1,7 @@
 #include <iostream>
 #include <string>
-#include <limits>
-#include <cctype>
+#include <limits> // sed to clear the input buffer
+#include <cctype> // Used to check letters and convert them to uppercase
 
 
 using namespace std;
@@ -14,7 +14,7 @@ bool validKeyword(string keyword);
 
 int main()
 {
-	char runAgain = 'y';
+	char runAgain = 'y'; // Gives runAgain a starting value to prevent unexpected termination
 	do
 	{
 
@@ -42,17 +42,20 @@ int main()
 
 		cout << "Enter Message: ";
 
+		// Ends the program if the input stream fails
 		if (!getline(cin, input))
 		{
 			return 0;
 		}
 
-		// Checks if the message is empty or only spaces
+		// Checks if the message is empty or only spaces 
+		// And keeps asking for a message if the user enters nothing or only spaces
 		while (input.empty() || input.find_first_not_of(" \t") == string::npos)
 		{
 			cout << "Message cannot be empty. Try Again\n\n";
 			cout << "Enter Message: ";
 
+			// Ends the program if the input stream fails
 			if (!getline(cin, input))
 			{
 				return 0;
@@ -66,6 +69,7 @@ int main()
 			return 0;
 		}
 
+		// Keeps asking for a keyword until it meets the requirements of validKeyword
 		while (!validKeyword(keyword))
 		{
 			cout << "Keyword must contain letters only. Try Again\n\n";
@@ -84,6 +88,7 @@ int main()
 		{
 			char currentKeyChar = keyword[keyIndex % keyword.length()];     // If your message is super long and your keyword is way smaller than it then this fixes your problem by looping your keyword over and over until it goes through all the letters of the messae.
 
+			//  Checks if the character is a letter while safely handling unsupported characters
 			if (isalpha(static_cast<unsigned char>(input[x])))
 			{
 				switch (choice)
@@ -115,6 +120,7 @@ int main()
 
 		cout << "\nWould you like to run the program again? (y/n):";
 
+		// Prevents the program from looping if the input stream fails
 		if (!(cin >> runAgain))
 		{
 			return 0;
@@ -124,12 +130,14 @@ int main()
 		{
 			cout << "\nEnter y or n: ";
 
+			// Prevents the program from looping if the input stream fails
 			if (!(cin >> runAgain))
 			{
 				return 0;
 			}
 		}
 
+		// Clears any remaining input before returning to the main menu
 		cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
 	} while (runAgain == 'y' || runAgain == 'Y');
@@ -146,7 +154,7 @@ int displayMenu()
 	cout << "\t3. Quit\n\n";
 	cout << "\tEnter your choice: ";
 
-	// Checks if input has failed
+	// Reads the entire input as a string and exits if the input stream fails
 	if (!getline(cin, choice))
 	{
 		return 3;
@@ -184,6 +192,7 @@ bool isValid(int num, int min, int max)
 
 bool validKeyword(string keyword)
 {
+	// Makes sure the keyword is not empty
 	if (keyword.empty())
 	{
 		return false;
@@ -192,35 +201,40 @@ bool validKeyword(string keyword)
 	// Checks each character in the keyword
 	for (int x = 0; x < keyword.length(); x++)
 	{
+		// Rejects the keyword if it contains anything other than letters
 		if (!isalpha(static_cast<unsigned char>(keyword[x])))
 		{
 			return false;
 		}
 	}
 
-	return true;
-}
+	return true; // All characters in the keyword are valid
+} // END OF KEYWORD VALIDATION FUNCTION
 
 char encryptVigenere(char p, char keyword)
 {
 	if (isalpha(static_cast<unsigned char>(p)))
 	{
+		// Converts both letters to uppercase and gives them a value from 0-25
 		int pi = toupper(static_cast<unsigned char>(p)) - 'A';
 		int ki = toupper(static_cast<unsigned char>(keyword)) - 'A';
 
+		// Adds both values and converts the result back to a letter
 		return ((pi + ki) % 26) + 'A';
 	}
 	return p;
-} // END OF ENCRYPTION PROTOTYPE
+} // END OF ENCRYPTION FUNCTION
 
 char decryptVignere(char e, char keyword)
 {
 	if (isalpha(static_cast<unsigned char>(e)))
 	{
+		// Converts both letters to uppercase and gives them a value from 0-25
 		int ei = toupper(static_cast<unsigned char>(e)) - 'A';
 		int ki = toupper(static_cast<unsigned char>(keyword)) - 'A';
 
+		// Subtracts the keyword value and adds 26 to prevent negative values
 		return ((ei - ki + 26) % 26) + 'A';
 	}
 	return e;
-}
+} // END OF DECRYPTION FUNCTION
