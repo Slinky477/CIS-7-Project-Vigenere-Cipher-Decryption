@@ -1,12 +1,16 @@
 #include <iostream>
 #include <string>
 #include <limits>
+#include <cctype>
+
+
 using namespace std;
 char caesar(char);
 char encryptVigenere(char p, char keyword);
 char decryptVignere(char p, char keyword);
 int displayMenu();
 bool isValid(int num, int min, int max);
+bool validKeyword(string keyword);
 
 int main()
 {
@@ -42,9 +46,9 @@ int main()
         cout << "Enter the keyword: ";
         getline(cin, keyword);
 
-        while (keyword.empty())
+        while (!validKeyword(keyword))
 {
-    cout << "Keyword cannot be empty. Try Again \n\n";
+    cout << "Keyword must contain letters only. Try Again\n\n";
     cout << "Enter the keyword: ";
     getline(cin, keyword);
 }
@@ -141,6 +145,25 @@ bool isValid(int num, int min, int max)
         return false;
     }
 } // END OF BOOLEAN FUNCTION PROTOTYPE
+
+bool validKeyword(string keyword)
+{
+    if (keyword.empty())
+    {
+        return false;
+    }
+
+    // Checks each character in the keyword
+    for (int x = 0; x < keyword.length(); x++)
+    {
+        if (!isalpha(static_cast<unsigned char>(keyword[x])))
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
 
 char encryptVigenere(char p, char keyword)
 {
