@@ -41,24 +41,40 @@ int main()
 		string input, keyword;
 
 		cout << "Enter Message: ";
-		getline(cin, input);
+
+		if (!getline(cin, input))
+		{
+			return 0;
+		}
 
 		// Checks if the message is empty or only spaces
 		while (input.empty() || input.find_first_not_of(" \t") == string::npos)
 		{
 			cout << "Message cannot be empty. Try Again\n\n";
 			cout << "Enter Message: ";
-			getline(cin, input);
+
+			if (!getline(cin, input))
+			{
+				return 0;
+			}
 		}
 
 		cout << "Enter the keyword: ";
-		getline(cin, keyword);
+
+		if (!getline(cin, keyword))
+		{
+			return 0;
+		}
 
 		while (!validKeyword(keyword))
 		{
 			cout << "Keyword must contain letters only. Try Again\n\n";
 			cout << "Enter the keyword: ";
-			getline(cin, keyword);
+
+			if (!getline(cin, keyword))
+			{
+				return 0;
+			}
 		}
 
 		string output = ""; //empty container
@@ -98,12 +114,20 @@ int main()
 
 
 		cout << "\nWould you like to run the program again? (y/n):";
-		cin >> runAgain;
+
+		if (!(cin >> runAgain))
+		{
+			return 0;
+		}
 
 		while (runAgain != 'y' && runAgain != 'Y' && runAgain != 'n' && runAgain != 'N')
 		{
 			cout << "\nEnter y or n: ";
-			cin >> runAgain;
+
+			if (!(cin >> runAgain))
+			{
+				return 0;
+			}
 		}
 
 		cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -122,7 +146,11 @@ int displayMenu()
 	cout << "\t3. Quit\n\n";
 	cout << "\tEnter your choice: ";
 
-	getline(cin, choice);
+	// Checks if input has failed
+	if (!getline(cin, choice))
+	{
+		return 3;
+	}
 
 	// Checks for valid menu options
 	if (choice == "1")
