@@ -84,7 +84,7 @@ int main()
 		{
 			char currentKeyChar = keyword[keyIndex % keyword.length()];     // If your message is super long and your keyword is way smaller than it then this fixes your problem by looping your keyword over and over until it goes through all the letters of the messae.
 
-			if (isalpha(input[x]))
+			if (isalpha(static_cast<unsigned char>(input[x])))
 			{
 				switch (choice)
 				{
@@ -203,10 +203,10 @@ bool validKeyword(string keyword)
 
 char encryptVigenere(char p, char keyword)
 {
-	if (isalpha(p))
+	if (isalpha(static_cast<unsigned char>(p)))
 	{
-		int pi = toupper(p) - 'A';
-		int ki = toupper(keyword) - 'A';
+		int pi = toupper(static_cast<unsigned char>(p)) - 'A';
+		int ki = toupper(static_cast<unsigned char>(keyword)) - 'A';
 
 		return ((pi + ki) % 26) + 'A';
 	}
@@ -215,10 +215,10 @@ char encryptVigenere(char p, char keyword)
 
 char decryptVignere(char e, char keyword)
 {
-	if (isalpha(e))
+	if (isalpha(static_cast<unsigned char>(e)))
 	{
-		int ei = toupper(e)- 'A';
-		int ki = toupper(keyword) - 'A';
+		int ei = toupper(static_cast<unsigned char>(e)) - 'A';
+		int ki = toupper(static_cast<unsigned char>(keyword)) - 'A';
 
 		return ((ei - ki + 26) % 26) + 'A';
 	}
