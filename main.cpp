@@ -7,7 +7,7 @@
 using namespace std;
 char caesar(char);
 char encryptVigenere(char p, char keyword);
-char decryptVignere(char p, char keyword);
+char decryptVigenere(char p, char keyword);
 int displayMenu();
 bool isValid(int num, int min, int max);
 bool validKeyword(string keyword);
@@ -225,7 +225,7 @@ char encryptVigenere(char p, char keyword)
 	return p;
 } // END OF ENCRYPTION FUNCTION
 
-char decryptVignere(char e, char keyword)
+char decryptVigenere(char e, char keyword)
 {
 	if (isalpha(static_cast<unsigned char>(e)))
 	{
